@@ -297,6 +297,13 @@ padding: 24px 35px; /* Подберите под ваш макет (высота
   font-size: 20px;
   color: white;
 }
+.contacts__text {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: white;
+   line-height: 26px;
+}
 .about__zone, .about_devices {
   display: flex;
   text-align: start;
@@ -324,7 +331,7 @@ padding: 24px 35px; /* Подберите под ваш макет (высота
 .bold__contacts {
   font-family: 'Manrope', sans-serif;
   font-weight: 700;
-  font-size: 24px;
+  font-size: 20px;
 }
 .about_devices {
   display: flex;
@@ -504,17 +511,178 @@ font-family: 'Manrope', sans-serif;
   flex-direction: row;
   align-items: center;
 }
+
+
+/* --- ОСНОВНОЙ БЛОК --- */
 .slider_menu {
-   background-image: url('../img/jpg/slide.jpg');
- /* background-size: cover;        Картинка заполняет весь блок, сохраняя пропорции (лишнее обрезается) */
-  /* Центрируем картинку */
-  background-repeat: no-repeat;  /* Запрещаем повторение картинки */
+  background-image: url('../img/jpg/slide.jpg');
+  background-repeat: no-repeat;
+  background-size: cover; /* Растягиваем фон на весь блок */
+  background-position: center; /* Центрируем фон */
   
-  /* 3. Ваши размеры */
+  width: 1408px;
+  max-width: 100%; /* Чтобы не ломалось на меньших экранах */
+  height: 678px;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Центрируем контент по вертикали */
+  align-items: flex-start; /* ВАЖНО: Прижимаем всё влево */
+  padding-left: 120px; /* Отступ слева, как на макете (подберите под себя) */
+  box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+  position: relative;
+}
+
+/* --- ЗАГОЛОВКИ --- */
+.slider__name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #B5B5B5;
+  text-transform: uppercase;
+  margin: 0 0 10px 0; /* Убираем лишние отступы */
+}
+
+.slider__main {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 128px;
+  color: white;
+  text-transform: uppercase;
+  margin: 0 0 80px 0; /* Отступ снизу до карточек */
+  line-height: 1; /* Убираем лишнюю высоту строки */
+}
+
+/* --- БЛОК С КАРТОЧКАМИ --- */
+.card__block {
+  display: flex;
+  flex-direction: row; /* Ставим карточки в ряд */
+  gap: 20px; /* Расстояние между карточками */
+  width: 100%;
+}
+
+/* --- САМА КАРТОЧКА --- */
+.spec-card {
+  display: flex;
+  align-items: stretch; /* Растягиваем по высоте */
+  width: 380px; /* Ширина одной карточки (подберите под макет) */
+  height: 120px;
+  background-color: #111; /* Темный фон */
+  overflow: hidden; /* Обрезаем лишнее */
+}
+
+/* --- ТЕКСТ В КАРТОЧКЕ --- */
+.spec-card__text {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px; /* Чуть уменьшил, чтобы влезло */
+  line-height: 1.4;
+}
+
+/* --- ФИОЛЕТОВЫЙ БЛОК С КАРТИНКОЙ --- */
+.spec-card__image {
+  width: 100px; /* Ширина фиолетовой части */
+  flex-shrink: 0;
+  background-color: #8b3dff;
+  position: relative;
+  display: flex; /* Помогает центрировать картинку */
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- КАРТИНКА --- */
+.spec-card__image img {
+  max-width: 100%; /* Не вылезает за пределы блока */
+  max-height: 100%;
+  object-fit: contain; /* Сохраняет пропорции */
+  position: static; /* УБРАЛ absolute, чтобы картинка стояла на месте */
+  transform: scale(1.3); /* Немного увеличиваем картинку, чтобы она "выглядывала" */
+  transform-origin: bottom center; /* Точка масштабирования - низ */
+}
+/* .slider_menu {
+   background-image: url('../img/jpg/slide.jpg');
+  background-repeat: no-repeat;  
   width: 1408px;
   max-height: 678px;
   max-width: 1408px;
-  /* 4. Обязательные настройки для блока, чтобы он не схлопнулся */                  /* Блок занимает всю доступную ширину (до 1408px) */
+            
   height: 678px;             
 }
+
+
+.slider_menu {
+  display: flex;
+  z-index: 5;
+  flex-direction: column;
+  align-items: center;
+   position: relative;
+}
+.slider__name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #B5B5B5;
+  text-transform: uppercase;
+}
+.slider__main {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 128px;
+  color: white;
+  text-transform: uppercase;
+}
+
+
+
+
+.spec-card {
+  display: flex;             
+  align-items: stretch;     
+  width: 100%;
+  max-width: 400px;         
+  height: 120px;            
+  
+  background-color: #111;    
+  border-radius: 8px;      
+  overflow: hidden;          
+}
+
+.card__block {
+  display: flex;
+  padding-bottom: 100px;
+}
+
+.spec-card__text {
+  flex: 1;                  
+  padding: 16px;             
+  display: flex;
+  align-items: center;      
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+
+.spec-card__image {
+  width: 119px;             
+  flex-shrink: 0;   
+  height: 130px;        
+  background-color: #8b3dff; 
+  position: relative;
+}
+
+
+.spec-card__image img {
+  width: 58px;
+  height: 148px;
+  object-fit: cover;        
+  z-index: 3;
+  position: absolute;
+  bottom: 50%;
+} */
 /* Slider end */
