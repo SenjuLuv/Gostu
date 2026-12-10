@@ -489,6 +489,12 @@ font-family: 'Manrope', sans-serif;
   padding-bottom: 50px;
   gap: 30px;
 }
+.zone__slider {
+  display: flex;
+  flex-direction: column;
+  max-width: 1400px;
+  width: 100%;
+}
 .slider__head {
   font-family: 'Manrope', sans-serif;
   font-weight: 700;
@@ -614,7 +620,7 @@ font-family: 'Manrope', sans-serif;
   top: 40%;
   transform: translateY(-50%);
 transform: translate(50%, -50%);
-  right: 13px; 
+  right: 80px; 
   height: auto; 
   max-width: none; 
   max-height: none; 
