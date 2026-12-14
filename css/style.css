@@ -223,7 +223,7 @@ padding: 24px 35px; /* Подберите под ваш макет (высота
   max-height: 280px;
    z-index: 2;
 }
-.bronirovat__hero {
+.bronirovat__hero, .news__button {
   max-width: 328px;
 max-height: 81px;
 padding: 24px 35px; /* Подберите под ваш макет (высота/ширина) */
@@ -243,7 +243,14 @@ padding: 24px 35px; /* Подберите под ваш макет (высота
     #84FF0A 44%,  
     #66FF31 100%  
    );
-   margin-top: 30px;
+   margin-top: 20px;
+   text-transform: uppercase;
+    box-shadow: 
+        0 0 10px rgba(0, 255, 48, 0.6),   /* Ближнее свечение */
+        0 0 20px rgba(0, 255, 48, 0.4),   /* Дальнее свечение */
+        inset 0 0 10px rgba(0, 255, 48, 0.3); /* Внутреннее свечение (по желанию) */
+        
+    transition: all 0.3s ease;
 }
 /* Hero end */
 
@@ -314,7 +321,7 @@ padding: 24px 35px; /* Подберите под ваш макет (высота
 }
 .about__secondpromo, .about__firstpromo {
   position: relative;
-  width: 100%;      /* или фиксированная ширина под ваш макет */
+  width: 100%;    
 }
 .about__ps {
     display: flex;
@@ -645,3 +652,55 @@ transform: translate(50%, -50%);
   background-color: #ffffff; /* Белый цвет */
 }
  /* Slider end */
+
+ /* News start */
+.news {
+  padding-top: 80px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.news__group {
+  background-image: radial-gradient(circle at 100% 15%, rgba(120, 0, 30, 0.6) 0%, transparent 20%), 
+    radial-gradient(circle at 90% 140%, rgba(0, 180, 20, 1) 0%, transparent 25%), 
+    linear-gradient(rgba(15, 15, 15, 0.9), rgba(15, 15, 15, 1)), 
+    url(../img/jpg/Rectangle\ 19\ 2.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 552px;
+  width: 1408px;
+display: flex;
+flex-direction: column;
+align-items: self-start;
+justify-content: center;
+gap: 20px;
+color: white;
+padding-left: 100px;
+}
+.news__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-direction: row;
+  align-items: center;
+  text-transform: uppercase;
+}
+.news__head-text {
+  font-size: 64px;
+font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  margin: 0px;
+}
+.cocteili_icon {
+  width: 46px;
+  height: 46px;
+}
+.news__text-p {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400;
+  font-size: 16px ;
+  margin: 0px;
+  line-height: 150%;
+  letter-spacing: 3%;
+}
+  /* News end */
